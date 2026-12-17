@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block titulo %}Painel{% endblock %}
+
+{% block conteudo %}
+<h2 class="mb-4">Painel</h2>
+
+{% if baixo_estoque %}
+  <div class="alert alert-warning">
+    <strong>Estoque baixo:</strong>
+    {% for m in baixo_estoque %}
+      {{ m.nome }} ({{ m.quantidade }}){% if not forloop.last %}, {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="row">
+  {% for titulo, ordens in colunas %}
+    <div class="col-md-6 col-lg-3 mb-4">
+      <h6 class="text-uppercase text-muted">{{ titulo }} ({{ ordens|length }})</h6>
+      <div class="coluna-status">
+        {% for o in ordens %}
+          <a href="{% url 'detalhe_os' o.pk %}" class="text-decoration-none text-dark">
+            <div class="card card-os mb-2"><div class="card-body p-2">
+              <strong>OS #{{ o.pk }}</strong> · {{ o.equipamento }}<br>
+              <small class="text-muted">{{ o.cliente.nome }}</small>
+            </div></div>
+          </a>
+        {% empty %}
+          <small class="text-muted">Nenhuma</small>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

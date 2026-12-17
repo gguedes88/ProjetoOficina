@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>Lista de Compras</h2>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-4"><input name="q" value="{{ request.GET.q }}" class="form-control" placeholder="Buscar componente"></div>
+  <div class="col-md-3">
+    <select name="status" class="form-select">
+      <option value="">Todos os status</option>
+      {% for valor, rotulo in status_choices %}
+        <option value="{{ valor }}" {% if request.GET.status == valor %}selected{% endif %}>{{ rotulo }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto"><button class="btn btn-primary">Filtrar</button></div>
+</form>
+
+<table class="table table-hover">
+  <thead><tr><th>OS</th><th>Componente</th><th>Quantidade</th><th>Status</th><th>Observação</th></tr></thead>
+  {% for o in itens %}
+    <tr>
+      <td><a href="{% url 'detalhe_os' o.os_id %}">#{{ o.os_id }}</a></td>
+      <td>{{ o.componente }}</td>
+      <td>{{ o.quantidade }}</td>
+      <td>{{ o.get_status_display }}</td>
+      <td>{{ o.observacao }}</td>
+    </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,12 @@
+body { background: #f4f6f8; }
+
+.coluna-status { min-height: 120px; }
+.card-os { border-left: 4px solid #0d6efd; }
+.card-os:hover { box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+
+.estoque-baixo { color: #dc3545; font-weight: 600; }
+
+@media print {
+  nav, .nao-imprimir { display: none !important; }
+  body { background: #fff; }
+}

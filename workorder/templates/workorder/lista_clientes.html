@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>Clientes</h2>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-4"><input name="q" value="{{ request.GET.q }}" class="form-control" placeholder="Buscar cliente"></div>
+  <div class="col-auto"><button class="btn btn-primary">Filtrar</button></div>
+</form>
+
+<table class="table table-hover">
+  <thead><tr><th>OS</th><th>Nome</th><th>Telefone</th><th>CPF/CNPJ</th></tr></thead>
+  {% for c in clientes %}
+    <tr>
+      <td><a href="{% url 'detalhe_os' c.pk %}">#{{ c.pk }}</a></td>
+      <td>{{ c.nome }}</td>
+      <td>{{ c.telefone }}</td>
+      <td>{{ c.documento }}</td>
+    </tr>
+  {% endfor %}
+</table>
+{% endblock %}
